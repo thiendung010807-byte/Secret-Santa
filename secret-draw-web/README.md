@@ -26,3 +26,10 @@ Do yêu cầu chỉ chọn tên, không có PIN/tài khoản, hệ thống khôn
 - Mỗi thành viên nhận đúng một người; mỗi người được nhận đúng một lần.
 - Không sửa danh sách sau khi tạo đợt. Muốn tổ chức lại, tạo đợt mới.
 - Xuất kết quả hiện ở dạng CSV UTF-8, Excel mở được trực tiếp.
+
+
+## Cập nhật: QR và thời điểm bắt đầu
+
+Sau khi cập nhật mã nguồn, chạy `supabase/migration_live_start.sql` trong Supabase SQL Editor. Đợt bốc thăm mới sẽ ở trạng thái `waiting`; thành viên có thể mở link/QR và chọn tên nhưng chưa thể bốc. Admin nhấn **Bắt đầu bốc thăm** để chuyển sang `open`. Trang thành viên tự làm mới tiến độ và trạng thái mỗi 2 giây.
+
+Mã QR được tạo từ link tham gia bằng dịch vụ QR Server bên ngoài; cần có kết nối Internet để tải ảnh QR.

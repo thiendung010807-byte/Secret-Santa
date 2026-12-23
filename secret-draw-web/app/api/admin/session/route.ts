@@ -19,14 +19,14 @@ export async function POST(req:Request) {
     if(names.length<2) return NextResponse.json({error:'Nhập ít nhất 2 tên khác nhau'}, {status:400});
     if(names.length !== (members as string[]).filter(x=>String(x).trim()).length) return NextResponse.json({error:'Danh sách có tên trùng. Hãy kiểm tra lại.'},{status:400});
     const supabase=db(); const base=slugify(title||'boc-tham'); const slug=`${base}-${Math.random().toString(36).slice(2,7)}`;
-    const {data:session,error:se}=await supabase.from('draw_sessions').insert({slug,title:title||'Bốc thăm bí mật'}).select().single();
+    const {data:session,error:se}=await supabase.from('draw_sessions').insert({slug,title:title||'Bốc thăm bí mật',status:'waiting'}).select().single();
     if(se||!session) throw se||new Error('Không tạo được đợt');
     const {data: inserted,error:me}=await supabase.from('draw_members').insert(names.map(name=>({session_id:session.id,name}))).select('name');
     if(me) throw me;
     const targets=derangement(names);
     const {error:ae}=await supabase.from('draw_assignments').insert(names.map((from_name,i)=>({session_id:session.id,from_name,to_name:targets[i]})));
     if(ae) throw ae;
-    return NextResponse.json({slug,url:`${new URL(req.url).origin}/s/${slug}`,total:inserted?.length||names.length});
+    return NextResponse.json({slug,url:`${new URL(req.url).origin}/s/${slug}`,total:inserted?.length||names.length,status:'waiting'});
   } catch(e:any) { return NextResponse.json({error:e.message||'Lỗi máy chủ'}, {status:500}); }
 }
 export async function GET(req:Request) {

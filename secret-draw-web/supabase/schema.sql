@@ -4,7 +4,7 @@ create table if not exists public.draw_sessions (
   id uuid primary key default gen_random_uuid(),
   slug text unique not null,
   title text not null default 'Bốc thăm bí mật',
-  status text not null default 'open' check (status in ('open','closed')),
+  status text not null default 'waiting' check (status in ('waiting','open','closed')),
   created_at timestamptz not null default now()
 );
 
