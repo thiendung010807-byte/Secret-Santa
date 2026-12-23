@@ -11,6 +11,8 @@ export async function GET(_: Request, { params }: { params: Promise<{slug:string
       supabase.from('draw_assignments').select('from_name,drawn_at').eq('session_id',session.id)
     ]);
     if (me || ae) throw new Error('Không tải được danh sách');
-    return NextResponse.json({title:session.title,status:session.status,members:members?.map(x=>x.name)||[],drawn:assignments?.filter(x=>x.drawn_at).length||0,total:assignments?.length||0});
+    const drawnNames = new Set((assignments || []).filter(x=>x.drawn_at).map(x=>x.from_name));
+    const availableMembers = (members || []).map(x=>x.name).filter(n=>!drawnNames.has(n));
+    return NextResponse.json({title:session.title,status:session.status,members:availableMembers,drawn:drawnNames.size,total:members?.length||0});
   } catch(e:any) { return NextResponse.json({error:e.message||'Lỗi máy chủ'}, {status:500}); }
 }
